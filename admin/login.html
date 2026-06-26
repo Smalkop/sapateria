@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - D&G Calzados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <img src="../imagenes/logo.jpg" alt="D&G Calzados">
+    <h1>Panel de Administración</h1>
+    <p>Ingrese su contraseña para acceder</p>
+    <div class="login-error" id="loginError"></div>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" id="loginPass" placeholder="Ingrese la contraseña" onkeydown="if(event.key==='Enter')AdminApp.login()">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="AdminApp.login()">Ingresar</button>
+    <div style="margin-top:16px;font-size:0.85rem">
+      <a href="../index.html" style="color:var(--text-muted)">← Volver al sitio web</a>
+    </div>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - Admin D&G Calzados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="products">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../imagenes/logo.jpg" alt="">
+      <span>D&G Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="icon">📊</span> Dashboard</a>
+      <a href="productos.html" class="active"><span class="icon">👞</span> Productos</a>
+      <a href="temporadas.html"><span class="icon">📅</span> Temporadas</a>
+      <a href="configuracion.html"><span class="icon">⚙️</span> Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank">🌐 Ver sitio web</a>
+      <a href="#" onclick="AdminApp.logout()" style="margin-top:8px">🚪 Cerrar sesión</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="breadcrumb">Panel de Administración / Productos</div>
+        <h1>Gestión de Productos</h1>
+      </div>
+      <button class="btn btn-primary" id="newProductBtn">+ Nuevo Producto</button>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Código</th>
+            <th>Precio</th>
+            <th>Temporada</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="productFormOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)AdminApp.closeProductForm()">
+    <div style="background:var(--bg-card);border-radius:var(--radius);max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:32px">
+      <h2 id="formTitle" style="margin-bottom:24px">Nuevo Producto</h2>
+      <form id="productForm" onsubmit="event.preventDefault();AdminApp.saveProductForm()">
+        <input type="hidden" id="formId">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" id="formName" required>
+          </div>
+          <div class="form-group">
+            <label>Código *</label>
+            <input type="text" id="formCode" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="formDesc"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio (Gs)</label>
+            <input type="number" id="formPrice" min="0">
+          </div>
+          <div class="form-group">
+            <label>Temporada</label>
+            <select id="formSeason"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Estado</label>
+            <select id="formStatus">
+              <option value="disponible">Disponible</option>
+              <option value="agotado">Agotado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Material</label>
+            <input type="text" id="formMaterial" placeholder="Ej: Cuero Genuino">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Colores (separados por coma)</label>
+            <input type="text" id="formColors" placeholder="Ej: Negro, Marrón, Blanco">
+          </div>
+          <div class="form-group">
+            <label>Talles (separados por coma)</label>
+            <input type="text" id="formSizes" placeholder="Ej: 38, 39, 40, 41">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Imágenes (separadas por coma)</label>
+          <input type="text" id="formImages" placeholder="Ej: imagenes/producto1.jpeg">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Orden</label>
+            <input type="number" id="formOrder" min="0">
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:8px;margin-top:24px">
+              <input type="checkbox" id="formFeatured"> Producto destacado
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" class="btn btn-secondary" onclick="AdminApp.closeProductForm()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

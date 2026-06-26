@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración - Admin D&G Calzados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="settings">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../imagenes/logo.jpg" alt="">
+      <span>D&G Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="icon">📊</span> Dashboard</a>
+      <a href="productos.html"><span class="icon">👞</span> Productos</a>
+      <a href="temporadas.html"><span class="icon">📅</span> Temporadas</a>
+      <a href="configuracion.html" class="active"><span class="icon">⚙️</span> Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank">🌐 Ver sitio web</a>
+      <a href="#" onclick="AdminApp.logout()" style="margin-top:8px">🚪 Cerrar sesión</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="breadcrumb">Panel de Administración / Configuración</div>
+        <h1>Configuración del Sitio</h1>
+      </div>
+      <button class="btn btn-success" onclick="AdminApp.saveSettings()">💾 Guardar</button>
+    </div>
+
+    <div style="background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);padding:32px;max-width:800px">
+      <h2 style="font-size:1.1rem;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Información de la Empresa</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre de la empresa</label>
+          <input type="text" id="setCompanyName">
+        </div>
+        <div class="form-group">
+          <label>Eslogan</label>
+          <input type="text" id="setSlogan">
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;margin:24px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Contacto</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp (con código de país, sin +)</label>
+          <input type="text" id="setWhatsapp" placeholder="Ej: 595981000000">
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="text" id="setPhone" placeholder="Ej: +595 981 000 000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="setEmail">
+        </div>
+        <div class="form-group">
+          <label>Dirección</label>
+          <input type="text" id="setAddress">
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;margin:24px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Redes Sociales</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Instagram</label>
+          <input type="text" id="setInstagram" placeholder="URL o usuario">
+        </div>
+        <div class="form-group">
+          <label>Facebook</label>
+          <input type="text" id="setFacebook" placeholder="URL o usuario">
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;margin:24px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Portada (Hero)</h2>
+      <div class="form-group">
+        <label>Título principal</label>
+        <input type="text" id="setHeroTitle">
+      </div>
+      <div class="form-group">
+        <label>Subtítulo</label>
+        <input type="text" id="setHeroSubtitle">
+      </div>
+      <div class="form-group">
+        <label>Badge (etiqueta)</label>
+        <input type="text" id="setHeroBadge" placeholder="Ej: Fabricante Directo">
+      </div>
+
+      <h2 style="font-size:1.1rem;margin:24px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Configuración Visual</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Color principal</label>
+          <input type="color" id="setPrimaryColor" style="height:44px;padding:4px">
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;margin-top:24px">
+            <input type="checkbox" id="setShowPrices"> Mostrar precios
+          </label>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.1rem;margin:24px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Zona de Peligro</h2>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px">Restablecer todos los datos a los valores de fábrica. Esta acción no se puede deshacer.</p>
+      <button class="btn btn-danger" onclick="AdminApp.resetAllData()">⚠️ Restablecer datos</button>
+    </div>
+  </main>
+  <script src="../js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

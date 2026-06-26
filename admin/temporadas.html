@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporadas - Admin D&G Calzados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="seasons">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../imagenes/logo.jpg" alt="">
+      <span>D&G Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="icon">📊</span> Dashboard</a>
+      <a href="productos.html"><span class="icon">👞</span> Productos</a>
+      <a href="temporadas.html" class="active"><span class="icon">📅</span> Temporadas</a>
+      <a href="configuracion.html"><span class="icon">⚙️</span> Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank">🌐 Ver sitio web</a>
+      <a href="#" onclick="AdminApp.logout()" style="margin-top:8px">🚪 Cerrar sesión</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="breadcrumb">Panel de Administración / Temporadas</div>
+        <h1>Gestión de Temporadas</h1>
+      </div>
+      <button class="btn btn-primary" onclick="AdminApp.showSeasonForm()">+ Nueva Temporada</button>
+    </div>
+
+    <div class="table-container">
+      <div style="padding:20px">
+        <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.9rem">Arrastre para reordenar las temporadas</p>
+        <div class="sortable-list" id="seasonsList"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="seasonFormOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)document.getElementById('seasonFormOverlay').style.display='none'">
+    <div style="background:var(--bg-card);border-radius:var(--radius);max-width:500px;width:100%;padding:32px">
+      <h2 id="seasonFormTitle" style="margin-bottom:24px">Nueva Temporada</h2>
+      <form id="seasonForm" onsubmit="event.preventDefault();AdminApp.saveSeasonForm()">
+        <input type="hidden" id="seasonFormId">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="seasonFormName" required placeholder="Ej: Primavera">
+        </div>
+        <div class="form-group">
+          <label>Ícono (emojis)</label>
+          <input type="text" id="seasonFormIcon" required placeholder="Ej: 🌸">
+        </div>
+        <div class="form-group">
+          <label>Orden</label>
+          <input type="number" id="seasonFormOrder" min="0">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('seasonFormOverlay').style.display='none'">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

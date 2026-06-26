@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Admin D&G Calzados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="../imagenes/logo.jpg" alt="">
+      <span>D&G Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="active"><span class="icon">📊</span> Dashboard</a>
+      <a href="productos.html"><span class="icon">👞</span> Productos</a>
+      <a href="temporadas.html"><span class="icon">📅</span> Temporadas</a>
+      <a href="configuracion.html"><span class="icon">⚙️</span> Configuración</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank">🌐 Ver sitio web</a>
+      <a href="#" onclick="AdminApp.logout()" style="margin-top:8px">🚪 Cerrar sesión</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="breadcrumb">Panel de Administración</div>
+        <h1>Dashboard</h1>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="value" id="statTotal">0</div>
+        <div class="label">Total de productos</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="statAvailable">0</div>
+        <div class="label">Disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="statSoldOut">0</div>
+        <div class="label">Agotados</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="statFeatured">0</div>
+        <div class="label">Destacados</div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.2rem;margin-bottom:16px">Productos por Temporada</h2>
+    <div class="stats-grid" id="seasonStats"></div>
+  </main>
+  <script src="../js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
